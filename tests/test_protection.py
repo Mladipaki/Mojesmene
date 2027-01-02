@@ -193,7 +193,7 @@ class Protection(unittest.TestCase):
         self.add()
         self.p.reload()
         self.assertEqual(self.p.evaluate('entries'),{DATE:SHIFT})
-        self.assertIn('mojesmene-v094',self.p.evaluate('caches.keys()'))
+        self.assertIn('mojesmene-v095',self.p.evaluate('caches.keys()'))
 
     def test_simultaneous(self):
         q = self.page()

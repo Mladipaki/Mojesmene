@@ -20,7 +20,13 @@ body.dark .quickgrid button[data-kind=day12],body.dark .quickgrid button[data-ki
 :root{background:#edf2f6;--line:#d9e2e9;--green:#176b63}header{padding:20px 18px;background:linear-gradient(120deg,#102a3b,#164c55)}.brand{display:flex;align-items:center;gap:10px;letter-spacing:-1px}.brand img{border-radius:12px;box-shadow:0 2px 8px #0003}.profile-head{display:flex;align-items:center;gap:10px;color:#d2e4eb;margin-top:13px}.profile-head select{margin:0;max-width:340px;background:#ffffff13;color:white;border-color:#ffffff55;padding:8px}.profile-head option{color:#182b34;background:white}.panel{border-radius:19px;box-shadow:0 4px 18px #17354b0a}.stat{border-radius:14px;border-top:3px solid #b7d7db}.stat strong{font-weight:750}.nextcard{background:linear-gradient(120deg,#143444,#19555c)}.calendar{gap:5px}.day{border-radius:11px;min-height:66px;font-weight:650;font-variant-numeric:tabular-nums}.day small{font-weight:600}.day.today{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #132d38}.month-title{font-weight:750;border:0;padding:8px 4px}.jump-row{display:flex;justify-content:center;margin:6px 0}.jump-row button{font-size:12px;padding:5px 10px}.tabbar{box-shadow:0 -4px 20px #0d293512}.chart-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.chart-summary>div{border:1px solid var(--line);border-radius:12px;padding:12px}.chart-summary span{display:block;font-size:12px}.chart-summary strong{display:block;margin-top:6px;font-size:17px;overflow-wrap:anywhere}.chart-key{display:flex;gap:16px;font-size:12px;margin:10px 0}.chart-key span:first-child{color:#3973c5}.chart-key span:last-child{color:#18866e}.chart-row{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;margin:10px 0;font-size:12px}.chart-tracks{min-width:0}.chart-track{display:flex;align-items:center;gap:6px;min-height:20px}.chart-track i{display:block;height:8px;border-radius:8px;background:#3973c5;min-width:0}.chart-track.actual i{background:#18866e}.chart-track span{font-variant-numeric:tabular-nums;white-space:nowrap}.chart-track.empty{opacity:.6}.color-input{height:44px;padding:4px}.nav-icon{display:block;width:22px;height:22px;margin:0 auto 4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}body.dark .stat{border-top-color:#49717c}body.dark .chart-key span:first-child{color:#83b8ff}body.dark .chart-key span:last-child{color:#64d6b6}#calendar.bulk-mode .day.bulk-picked{outline:3px solid #166c60!important;outline-offset:-3px!important}@media(min-width:650px){.day{min-height:82px}}
 
 .welcome09{padding:22px;background:linear-gradient(135deg,#fff,#e8f6f3);border-color:#c5e4dc}.welcome09 h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.8px;margin:10px 0}.welcome09 .introtag{font-size:12px;font-weight:700;letter-spacing:1px;color:#176b63}.welcome09 p{line-height:1.55}.welcome09 .features09{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.features09 div{padding:12px;border:1px solid #c7e1dc;border-radius:12px;background:#ffffff80;font-size:13px}.features09 strong{display:block;font-size:15px;margin-bottom:4px}.auth09{padding:15px;border:1px solid var(--line);border-radius:14px;background:#f7fbfa}.auth09 h3{margin:0 0 4px}.auth09 label{display:block}.legal09{line-height:1.6}.legal09 h3{margin:18px 0 6px}.legal09 a{color:inherit;text-decoration:underline}.danger09{border-color:#b52d40!important;color:#b52d40!important}.notice09{border-left:3px solid #c28b2a;padding:8px 12px;background:#fef4db;color:#61450e;border-radius:6px;font-size:13px}body.dark .welcome09,body.dark .auth09{background:#193039;border-color:#41605e}body.dark .features09 div{background:#253e44;border-color:#41605e}body.dark .welcome09 .introtag{color:#9be2cf}body.dark .danger09{color:#ff9aa8!important}@media(max-width:480px){.welcome09{padding:17px}.welcome09 .features09{grid-template-columns:1fr}.auth09 .fields{grid-template-columns:1fr}.auth09 .actions{flex-wrap:wrap}.auth09 .actions button{min-width:44%}}
-.betaAccept091{display:flex!important;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0}.betaAccept091 input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:#166c60}.legal09 h2{font-size:20px;margin:24px 0 8px}</style></head><body><header><div><button id="theme" class="themebtn" type="button">Tamna tema</button><h1 class="brand"><img src="icon-192.png" alt="" width="42" height="42"><span>MojeSmene</span></h1><p>Tvoj radni raspored, na jednom mestu. · Verzija 0.9.4 Beta</p><p role="alert" class="error" id="saveWarning"></p><p id="cloudBadge" style="font-size:.8rem" aria-live="polite"></p><label class="profile-head">Poslodavac <select id="profileSelect" aria-label="Aktivni poslodavac"></select></label></div></header><main><section class="panel welcome09" id="welcome09" data-tab="calendar"><div class="introtag">MOJESMENE · PROBNA VERZIJA</div><h2>Tvoj raspored. Tvoje vreme.</h2><p>Isplaniraj smene, prati radne sate i proceni zaradu — na telefonu ili računaru.</p><div class="features09"><div><strong>Kalendar</strong>Unos i automatski raspored smena.</div><div><strong>Zarada</strong>Fond sati, dodaci i procena plate.</div><div><strong>Sinhronizacija</strong>Jedan nalog na više uređaja.</div></div><div class="actions"><button class="primary" id="welcomeLogin" type="button">Prijavi se / registruj se</button><button id="welcomeGuide" type="button">Kako se koristi</button><button id="welcomeDismiss" type="button">Nastavi bez naloga</button><button id="welcomeLegal091" type="button">Privatnost i uslovi</button></div><p class="sub">Besplatno beta testiranje. Za sada koristi probne podatke, ne poverljive podatke poslodavca ili stvarne zdravstvene podatke.</p></section><section class="panel nextcard" data-tab="calendar"><div class="sub">Naredna smena · prema unetom rasporedu</div><h2 id="nextShiftTitle">Nema planirane smene</h2><div id="nextShiftWhen" class="sub"></div><div id="nextCountdown" aria-live="off" style="margin-top:6px;font-weight:650"></div><div class="topactions"><button id="todayEntry" type="button" class="primary" style="color:white">＋ Unesi smenu danas</button><button id="todayView" type="button">Danas</button></div></section>
+.betaAccept091{display:flex!important;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:12px 0}.betaAccept091 input{width:20px;height:20px;flex:0 0 20px;margin:2px 0 0;accent-color:#166c60}.legal09 h2{font-size:20px;margin:24px 0 8px}#syncDot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem;background:#f97316}
+#syncDot[data-state=ok]{background:#22c55e}#syncDot[data-state=offline]{background:#94a3b8}
+#syncDot[data-state=running]{background:#facc15}#syncDot[data-state=error]{background:#ef4444}
+#syncInfo{font-size:.8rem;overflow-wrap:anywhere}#syncInfo button{font-size:.8rem;padding:.35rem .6rem}
+#syncChoices label{display:block;overflow-wrap:anywhere;margin:1rem 0}
+#syncChoices select{display:block;width:100%;margin-top:.5rem}
+</style></head><body><header><div><button id="theme" class="themebtn" type="button">Tamna tema</button><h1 class="brand"><img src="icon-192.png" alt="" width="42" height="42"><span>MojeSmene</span></h1><p>Tvoj radni raspored, na jednom mestu. · Verzija 0.9.5 Beta</p><p role="alert" class="error" id="saveWarning"></p><div id="syncInfo" hidden><span id="syncDot"></span><span id="syncCount"></span> <button type="button" id="syncNow">Sinhronizuj sada</button></div><p id="cloudBadge"  style="font-size:.8rem" aria-live="polite"></p><label class="profile-head">Poslodavac <select id="profileSelect" aria-label="Aktivni poslodavac"></select></label></div></header><main><section class="panel welcome09" id="welcome09" data-tab="calendar"><div class="introtag">MOJESMENE · PROBNA VERZIJA</div><h2>Tvoj raspored. Tvoje vreme.</h2><p>Isplaniraj smene, prati radne sate i proceni zaradu — na telefonu ili računaru.</p><div class="features09"><div><strong>Kalendar</strong>Unos i automatski raspored smena.</div><div><strong>Zarada</strong>Fond sati, dodaci i procena plate.</div><div><strong>Sinhronizacija</strong>Jedan nalog na više uređaja.</div></div><div class="actions"><button class="primary" id="welcomeLogin" type="button">Prijavi se / registruj se</button><button id="welcomeGuide" type="button">Kako se koristi</button><button id="welcomeDismiss" type="button">Nastavi bez naloga</button><button id="welcomeLegal091" type="button">Privatnost i uslovi</button></div><p class="sub">Besplatno beta testiranje. Za sada koristi probne podatke, ne poverljive podatke poslodavca ili stvarne zdravstvene podatke.</p></section><section class="panel nextcard" data-tab="calendar"><div class="sub">Naredna smena · prema unetom rasporedu</div><h2 id="nextShiftTitle">Nema planirane smene</h2><div id="nextShiftWhen" class="sub"></div><div id="nextCountdown" aria-live="off" style="margin-top:6px;font-weight:650"></div><div class="topactions"><button id="todayEntry" type="button" class="primary" style="color:white">＋ Unesi smenu danas</button><button id="todayView" type="button">Danas</button></div></section>
 <div class="stats" data-tab="calendar"><div class="stat"><span>Ukupno sati</span><strong id="total">0</strong></div><div class="stat"><span>Noćni sati</span><strong id="night">0</strong></div><div class="stat"><span>Radne smene</span><strong id="count">0</strong></div></div>
 <div class="stats sickstats" data-tab="calendar" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><span>Bolovanje (sati)</span><strong id="sickTotal">0</strong></div><div class="stat"><span>Odmor (sati)</span><strong id="vacTotal">0</strong></div><div class="stat"><span>Rad + odsustva (sati)</span><strong id="creditedTotal">0</strong></div></div><section class="panel" data-tab="calendar"><div class="bar"><button id="prev" aria-label="Prethodni mesec">‹</button><button id="month" class="month-title" type="button" aria-label="Izaberi mesec i godinu"></button><button id="next" aria-label="Sledeći mesec">›</button></div><div class="jump-row"><button id="jumpOpen" type="button">Izaberi mesec / godinu</button></div><div id="bulkToolbar"><button id="bulkToggle" type="button" aria-pressed="false">☷ Označi više datuma</button><button id="bulkApply" class="primary hidden" type="button" disabled>Izaberi smenu</button></div><p id="bulkHint" class="sub">Dodirni datum za jednu smenu ili uključi označavanje više datuma.</p><div id="bulkCount" class="sub hidden" aria-live="polite"></div><div class="calendar" id="calendar"></div><div class="legend"><span><i class="dot" style="background:#1759bd"></i>Dnevna</span><span><i class="dot" style="background:#ba2439"></i>Noćna</span><span><i class="dot" style="background:#6e39b8"></i>Popodnevna</span><span><i class="dot" style="background:#52616e"></i>Slobodno</span><span><i class="dot" style="background:#176b3e"></i>Odmor</span><span><i class="dot" style="background:#f5bb35"></i>Bolovanje</span><span>🟠 Praznik</span></div><div class="actions"><button id="openRange" type="button">Unesi odsustvo za više dana</button><button type="button" id="clearMonth" class="danger">Obriši ceo mesec</button></div><div class="actions"><button id="undoDelete" type="button" disabled>Vrati obrisanu smenu</button><button id="undoBtn" type="button" disabled>↶ Poništi izmenu</button><button id="copyMonth" type="button">Kopiraj prethodni mesec</button><button id="shareCalendar" type="button">Podeli kalendar (PNG)</button></div><div id="clearMonthStatus" class="status" role="status"></div></section>
 <section class="panel" data-tab="calendar"><h2>Mesečni fond sati</h2><div class="stats summary2"><div class="stat"><span>Dani pon–pet</span><strong id="weekdays">0</strong></div><div class="stat"><span>Puni mesečni fond</span><strong id="fund">0</strong></div><div class="stat"><span>Razlika sati</span><strong id="balance">0</strong></div></div><div class="stats summary2"><div class="stat"><span>Praznici pon–pet (h)</span><strong id="holidayFund">0</strong></div><div class="stat"><span>Rad na praznik (h)</span><strong id="holidayWorked">0</strong></div><div class="stat"><span>Potvrđeni prekovremeni (h)</span><strong id="confirmedOT">0</strong></div></div><p class="sub" id="holidayDates"></p><div class="fields"><label>Sati po radnom danu<input type="number" id="dailyFund" min="0" max="24" step="0.25" value="8"></label><label>Ručni fond za mesec<input type="number" id="manualFund" min="0" max="744" step="0.25" placeholder="Automatski"></label></div><div class="actions"><button id="saveFund" class="primary">Sačuvaj fond</button><button id="resetFund">Automatski fond</button></div><div id="fundStatus" class="status" role="status"></div><p class="sub">Automatski fond = svi dani pon–pet × sati po radnom danu, uključujući praznike. Ručni fond ima prednost (prema evidenciji poslodavca). Praznični sati u radnim danima su informativni, nisu automatski odsustvo smenskog radnika. Razlika = rad + bolovanje + odmor + potvrđeno odsustvo zbog praznika − puni fond; nije nužno prekovremeni rad. Lični verski praznici i posebne odluke nisu uključeni. Buduće smene ulaze u zbir.</p></section>
@@ -28,7 +34,7 @@ body.dark .quickgrid button[data-kind=day12],body.dark .quickgrid button[data-ki
 <section class="panel" data-tab="calendar"><details open><summary class="details-title">Automatski raspored smena</summary><div><div class="actions" style="margin-top:0;margin-bottom:12px"><button type="button" id="cycleToday">Počni od danas</button></div><div class="fields"><label class="wide">Model rasporeda<select id="pattern"><option value="alternate">Svaki drugi dan (dnevna 12h)</option><option value="alternateNight">Svaka druga noć (19–07)</option><option value="dnff">Dnevna – noćna – 2 slobodna</option><option value="weekdays">Ponedeljak–petak (8h)</option><option value="manual">Promenljiv raspored (ručno)</option><option value="custom">Sopstveni ciklus</option></select></label><label>Od datuma<input type="text" id="cycleStartText" class="dateface" placeholder="DD.MM.GGGG" inputmode="numeric" maxlength="10"><input type="hidden" id="cycleStart"></label><label>Do datuma<input type="text" id="cycleEndText" class="dateface" placeholder="DD.MM.GGGG" inputmode="numeric" maxlength="10"><input type="hidden" id="cycleEnd"></label></div><div id="patternInfo" class="sub sectiongap"></div><div id="weekdayTime" class="fields sectiongap hidden"><label>Početak radnog dana<input id="weekdayStart" type="text" inputmode="text" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="08:00"></label><label>Kraj radnog dana<input id="weekdayEnd" type="text" inputmode="text" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="16:00"></label></div><div id="customCycle" class="hidden sectiongap"><p class="sub">Sastavi ciklus dan po dan, počev od izabranog datuma.</p><div id="cycleRows"></div><button id="addCycle" class="smallbtn">+ Dodaj dan u ciklus</button><div id="customTime" class="fields sectiongap"><label>Prilagođeni početak<input id="cycleCustomStart" type="text" inputmode="text" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="08:00"></label><label>Prilagođeni kraj<input id="cycleCustomEnd" type="text" inputmode="text" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" value="16:00"></label></div></div><label class="checkline"><input type="checkbox" id="overwrite">Zameni i postojeće unose u izabranom periodu (uključujući odmor i bolovanje)</label><div class="actions"><button id="generate" class="primary">Popuni kalendar</button></div><div id="cycleStatus" class="status" role="status"></div><p class="sub">Postojeći unosi se podrazumevano čuvaju. Automatski unete smene predstavljaju plan; možeš ih pojedinačno menjati.</p></div></details></section>
 <section class="panel" data-tab="pay"><details open><summary class="details-title">Kalkulator zarade</summary><div><div class="fields"><label>Osnovica za računanje<select id="payMode"><option value="hour">Satnica (RSD)</option><option value="month">Mesečna osnovica (RSD)</option></select></label><label>Osnovica (bruto ili neto procena)<input id="rate" type="number" min="0" step="0.01" placeholder="npr. 500"></label><label>Vrsta unetog iznosa<select id="payBasis"><option value="bruto">Bruto</option><option value="neto">Neto (gruba procena)</option></select></label><label>Dodatak za noćni rad (%)<input id="nightRate" type="number" min="0" step="0.01" value="26" required><span class="sub">22–06 h · 0% ako je već uračunat u osnovicu.</span><button id="nightDefault" type="button" style="margin-top:5px;padding:5px 8px;font-size:12px">Postavi 26%</button></label><label>Dodatak za praznik (%)<input id="holidayRate" type="number" min="0" step="0.01"></label><label>Dodatak za prekovremeni (%)<input id="overtimeRate" type="number" min="0" step="0.01"></label><label>Potvrđeni prekovremeni sati (za mesec)<input id="overtimeHours" type="number" min="0" max="744" step="0.25"><span class="sub">Samo sati koje je poslodavac evidentirao kao prekovremene.</span></label><label>Odsustvo zbog neradnog praznika (h)<input id="holidayAbsHours" type="number" min="0" max="744" step="0.25" placeholder="Unesi 0 ako nema"><span class="sub">Samo sati kada bi po rasporedu radio, ali si odsustvovao zbog praznika. Ne upisuj odrađene sate ili redovne slobodne dane.</span></label><label>Prosečna satnica za praznično odsustvo (RSD)<input id="holidayAbsBase" type="number" min="0" step="0.01" placeholder="Prosek prethodnih 12 meseci"><span class="sub">Čl. 114: 100% prosečne zarade. Unos za izabrani mesec, u istoj bruto/neto osnovi.</span></label><label>Delilac mesečne osnovice (h, opciono)<input id="payDivisor" type="number" min="0.25" max="744" step="0.25" placeholder="Puni mesečni fond"><span class="sub">Samo ako poslodavac koristi drugačiji delilac satnice od prikazanog fonda.</span></label><label>Pune godine kod poslodavca (minuli rad)<input id="seniority" type="number" min="0" max="80" step="1"></label><label>Minuli rad po godini (%)<input id="seniorityRate" type="number" min="0" step="0.01"></label><label class="wide">Obračun bolovanja<select id="sickMode"><option value="none">Samo evidencija – bez obračuna</option><option value="average">Prema prosečnoj satnici</option><option value="manual">Ručna naknada po danu</option></select></label><label id="sickBaseWrap">Prosečna satnica za bolovanje (RSD)<input id="sickBase" type="number" min="0" step="0.01" placeholder="Prosek prethodnih 12 meseci"><span class="sub">Opcije 65% koriste ovu satnicu; prilagođeno bolovanje može biti 65–100%.</span></label><label id="sickFloorWrap">Minimalna naknada po satu (opciono)<input id="sickFloor" type="number" min="0" step="0.01"></label><label id="sickDailyWrap">Naknada za jedan dan bolovanja (RSD)<input id="sickDaily" type="number" min="0" step="0.01" placeholder="Konačan iznos za 8 h"></label><label class="wide">Obračun godišnjeg odmora<select id="vacMode"><option value="none">Samo evidencija – bez obračuna</option><option value="average">Prema prosečnoj satnici (100%)</option><option value="manual">Ručna naknada po danu</option></select></label><label id="vacBaseWrap">Prosečna satnica za odmor (RSD)<input id="vacBase" type="number" min="0" step="0.01"></label><label id="vacDailyWrap">Naknada za jedan dan odmora (RSD)<input id="vacDaily" type="number" min="0" step="0.01" placeholder="Konačan iznos za 8 h"></label><p class="sub wide">Sve naknade unesi u istoj bruto/neto osnovi. Ručni dnevni iznos važi za 8 sati i proporcionalno se prilagođava unetim satima. Bez unete osnovice naknada se ne procenjuje. Za smene bolovanja sa 65% izaberi „Prema prosečnoj satnici“. Bolovanje bez procenta u brzom izboru samo evidentira sate; ne ulazi u iznos zarade.</p><label>Dodatne naknade mesečno (RSD)<input id="allowances" type="number" min="0" step="0.01"></label></div><div class="actions"><button id="savePay" class="primary">Sačuvaj podešavanja</button></div><div id="payStatus" class="status" role="status"></div><p class="sub">Procena za evidentirane sate u prikazanom mesecu</p><div id="payTotal" class="metric">—</div><div class="tablewrap"><table class="paylines"><tbody id="payLines"></tbody></table></div><p class="sub">Dodatak za noćni rad 26% ako nije već vrednovan osnovnom zaradom; praznik 110%, prekovremeni 26%, minuli rad 0,4% po punoj godini kod poslodavca (čl. 108 Zakona o radu). Proveri ugovor. Dodaci se sabiraju kada isti sati ispunjavaju više uslova (čl. 108). Prekovremene sate upiši ručno: razlika od fonda nije dokaz prekovremenog rada, posebno kod preraspodele (čl. 53, 56–58). Odsustvo zbog praznika se plaća prema prosečnoj zaradi prethodnih 12 meseci (čl. 114) samo kada je zaposleni prema rasporedu trebalo da radi. Ne obračunavaj ga za redovno slobodan dan, za već odrađene sate ili drugo odsustvo. Procena koristi evidentirane (i buduće planirane) sate; ne obračunava poreze i doprinose. Bolovanje i odmor se podrazumevano samo evidentiraju. Za obračun izaberi način i unesi odgovarajuću prosečnu satnicu ili gotovu dnevnu naknadu. Za obično bolovanje do 30 dana procenat je najmanje 65%, za povredu na radu/profesionalnu bolest 100%; osnovica nije automatski trenutna plata. Zakonski minimum se ne proverava automatski. Neto unos nije preračun iz bruto. Nepotpuna procena ne predstavlja konačnu platu.</p></div></details></section>
 <section class="panel" data-tab="stats"><div class="bar"><h2>Pregled zarade</h2><button type="button" id="chartJump">Izaberi godinu</button></div><p class="sub" id="chartNote"></p><div class="chart-summary"><div><span>Godišnja procena</span><strong id="yearEstimate">—</strong></div><div><span>Evidentirana isplata</span><strong id="yearActual">—</strong></div></div><div class="chart-key"><span>● Procena</span><span>● Primljeno</span></div><div id="payChart" class="chart-list"></div><p class="sub">Procene koriste trenutno podešenu osnovicu i dodatke za sve mesece. Prikazani su samo meseci sa evidencijom i potpunom procenom; primljena plata samo ako je uneta u istoj bruto/neto vrsti.</p></section><section class="panel" data-tab="stats"><details open><summary class="details-title">Godišnja statistika</summary><div class="tablewrap"><table><thead><tr><th>Mesec</th><th>Sati</th><th>Noćni</th><th>Praznik</th><th>Smene</th><th>Bolovanje (h)</th><th>Odmor (h)</th></tr></thead><tbody id="annualRows"></tbody></table></div><p class="sub">Evidentirane smene, uključujući planirane.</p></details></section>
-<section class="panel" data-tab="settings"><h2>Nalog i sinhronizacija</h2><p class="sub">Beta: smene se automatski usklađuju kada je veza dostupna. Različiti datumi se spajaju; kod sukoba na istom datumu traži se tvoj izbor. Koristi samo sopstveni uređaj.</p><div id="cloudGuest" class="auth09"><h3>Dobro došao u MojeSmene</h3><p class="sub">Sa nalogom možeš da koristiš isti raspored na više uređaja.</p><div class="fields"><label>Email<input id="cloudEmail" type="email" autocomplete="email"></label><label>Lozinka<input id="cloudPassword" type="password" autocomplete="current-password" minlength="8"></label></div><div class="actions"><button id="cloudLogin" type="button" class="primary">Prijavi se</button><button id="cloudSignup" type="button">Registruj se</button><button id="cloudForgot" type="button">Zaboravljena lozinka</button></div><p class="sub">Potvrdi email pre prve prijave. Stare smene nisu automatski vezane za nalog.</p><p class="sub"><button id="authLegal" type="button">Privatnost i uslovi beta testiranja</button></p><label class="betaAccept091"><input id="betaAccept091" type="checkbox"> Imam 18 ili više godina, pročitao/la sam pravila beta testiranja i koristiću samo probne podatke. Potrebno za novu registraciju, ne za prijavu.</label></div><div id="cloudAccount" class="hidden"><p id="cloudIdentity"></p><div class="actions"><button id="cloudSync" type="button" class="primary">Sinhronizuj sada</button><button id="cloudPasswordChange" type="button">Promeni lozinku</button><details id="cloudAdvanced"><summary>Napredne opcije i rešavanje sukoba</summary><div class="actions"><button id="cloudPull" type="button">Zadrži kopiju sa servera</button><button id="cloudPush" type="button">Zadrži lokalnu kopiju</button></div><p class="sub">Ove dve opcije zamenjuju celu kopiju; koristi ih samo kada je potrebno.</p></details><button id="cloudImportGuest" type="button">Prenesi stare smene sa uređaja</button><button id="cloudBackup" type="button">Preuzmi kopiju svih poslodavaca</button><button id="cloudLogout" type="button">Odjavi se</button></div><p class="sub">Automatska sinhronizacija ne prepisuje sukobljene izmene. Pre ručnog rešavanja sukoba preuzmi rezervnu kopiju.</p></div><div id="cloudStatus" class="status" role="status"></div></section>
+<section class="panel" data-tab="settings"><h2>Nalog i sinhronizacija</h2><p class="sub">Beta: smene se automatski usklađuju kada je veza dostupna. Različiti datumi se spajaju; kod sukoba na istom datumu traži se tvoj izbor. Koristi samo sopstveni uređaj.</p><div id="cloudGuest" class="auth09"><h3>Dobro došao u MojeSmene</h3><p class="sub">Sa nalogom možeš da koristiš isti raspored na više uređaja.</p><div class="fields"><label>Email<input id="cloudEmail" type="email" autocomplete="email"></label><label>Lozinka<input id="cloudPassword" type="password" autocomplete="current-password" minlength="8"></label></div><div class="actions"><button id="cloudLogin" type="button" class="primary">Prijavi se</button><button id="cloudSignup" type="button">Registruj se</button><button id="cloudForgot" type="button">Zaboravljena lozinka</button></div><p class="sub">Potvrdi email pre prve prijave. Stare smene nisu automatski vezane za nalog.</p><p class="sub"><button id="authLegal" type="button">Privatnost i uslovi beta testiranja</button></p><label class="betaAccept091"><input id="betaAccept091" type="checkbox"> Imam 18 ili više godina, pročitao/la sam pravila beta testiranja i koristiću samo probne podatke. Potrebno za novu registraciju, ne za prijavu.</label></div><div id="cloudAccount" class="hidden"><p id="cloudIdentity"></p><div class="actions"><button id="cloudSync" type="button" class="primary">Sinhronizuj sada</button><button id="cloudPasswordChange" type="button">Promeni lozinku</button><details id="cloudAdvanced"><summary>Napredne opcije i rešavanje sukoba</summary><div id="syncChoices"></div><div class="actions"><button id="cloudPull" type="button">Zadrži kopiju sa servera</button><button id="cloudPush" type="button">Zadrži lokalnu kopiju</button></div><p class="sub">Ove dve opcije zamenjuju celu kopiju; koristi ih samo kada je potrebno.</p></details><button id="cloudImportGuest" type="button">Prenesi stare smene sa uređaja</button><button id="cloudBackup" type="button">Preuzmi kopiju svih poslodavaca</button><button id="cloudLogout" type="button">Odjavi se</button></div><p class="sub">Automatska sinhronizacija ne prepisuje sukobljene izmene. Pre ručnog rešavanja sukoba preuzmi rezervnu kopiju.</p></div><div id="cloudStatus" class="status" role="status"></div></section>
 <section class="panel" data-tab="settings" id="help09"><h2>Pomoć, privatnost i kontakt</h2><div class="actions"><button id="helpGuide" type="button">Kratko uputstvo</button><button id="helpLegal" type="button">Privatnost i uslovi</button></div><label>Prijavi grešku ili pošalji predlog<textarea id="feedbackText" rows="4" maxlength="4000" placeholder="Opiši problem i korake za ponavljanje. Ne unosi lozinke, zaradu, zdravstvene ili druge lične podatke."></textarea></label><div class="actions"><button id="feedbackSend" type="button" class="primary">Otvori mejl za slanje</button><button id="feedbackCopy" type="button">Kopiraj prijavu</button><button id="feedbackDownload" type="button">Preuzmi prijavu</button></div><p class="sub">Kontakt: <a href="mailto:mojesmene.app@gmail.com">mojesmene.app@gmail.com</a>. Dugme otvara tvoj program za mejl; ti pregledaš i šalješ poruku.</p><div id="feedbackStatus" class="status" role="status"></div><hr><h3>Upravljanje podacima</h3><p class="sub">Brisanje naloga trajno uklanja nalog i aktivne podatke sa servera nakon potvrde. Lokalne kopije na drugim uređajima i izvezene kopije uklanjaš posebno.</p><div class="actions"><button id="cloudDelete" type="button" class="danger09">Trajno obriši nalog</button><button id="clearOldLocal" type="button" class="danger09">Ukloni lokalne kopije odjavljenih naloga</button></div></section>
 <dialog id="guide09"><div class="bar"><h2>Kako se koristi MojeSmene</h2><button id="guideClose" type="button" aria-label="Zatvori">✕</button></div><ol class="legal09"><li>Izaberi datum u kalendaru i dodirni vrstu smene.</li><li>Za više datuma uključi grupno označavanje. Automatski raspored je ispod kalendara.</li><li>U meniju Plata unesi osnovicu i dodatke. Rezultat je procena, ne zvaničan obračun.</li><li>U Statistici pogledaj sate i zaradu po mesecima.</li><li>U Podešavanjima napravi nalog, podesi boje ili preuzmi kopiju. Sa nalogom se sačuvane izmene usklađuju kada je internet dostupan.</li></ol><p class="sub">Ako dva uređaja različito izmene isti datum, sačuvaj rezervnu kopiju pre izbora podataka.</p></dialog>
 <dialog id="legal09" aria-labelledby="legalTitle091"><div class="bar"><h2 id="legalTitle091">Privatnost i uslovi korišćenja</h2><button id="legalClose" type="button" aria-label="Zatvori">✕</button></div><div class="legal09">
@@ -217,7 +223,7 @@ const $c=id=>document.getElementById(id), obj=x=>x&&typeof x==='object'&&!Array.
 const baseKey='ms-sync-base:'+scopeID;
 const dataKeyRE=/^(mojesmene-v1|mojesmene-settings-v2)(:p-[a-z0-9-]+)?$|^mojesmene-profiles-v1$/;
 let busy=false, timer=null, refreshPromise=null;
-const say=(s,err=false)=>{$c('cloudStatus').textContent=s;$c('cloudStatus').classList.toggle('error',err);$c('cloudBadge').textContent=s};
+
 const online=()=>navigator.onLine!==false;
 function snapshot(prefix=scopePrefix){let values={};for(let i=0;i<rawStorage.length;i++){let k=rawStorage.key(i);if(k.startsWith(prefix)){let short=k.slice(prefix.length);if(dataKeyRE.test(short))values[short]=rawStorage.getItem(k)}}return {format:'mojesmene-cloud-1',values:Object.fromEntries(Object.entries(values).sort(([a],[b])=>a.localeCompare(b)))};}
 function stable(x){if(Array.isArray(x))return x.map(stable);if(obj(x))return Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])]));return x;}
@@ -226,10 +232,86 @@ function equal(a,b){return JSON.stringify(stable(a))===JSON.stringify(stable(b))
 const MISSING=Symbol('missing');
 function pick(o,k){return Object.prototype.hasOwnProperty.call(o,k)?o[k]:MISSING}
 function eq(a,b){return a===MISSING||b===MISSING?a===b:equal(a,b)}
-function mergeValue(b,l,r,level,where,conflicts){if(eq(l,r))return l;if(eq(l,b))return r;if(eq(r,b))return l;
- if(level>0&&obj(l)&&obj(r)&&(obj(b)||b===MISSING)){let bb=b===MISSING?{}:b,out=[];for(let k of new Set([...Object.keys(bb),...Object.keys(l),...Object.keys(r)])){let v=mergeValue(pick(bb,k),pick(l,k),pick(r,k),level-1,where+' / '+k,conflicts);if(v!==MISSING)out.push([k,v]);}return Object.fromEntries(out);}
- conflicts.push(where);return l;}
-function mergeCopies(baseCopy,local,remote){let conflicts=[],values=[];for(let k of new Set([...Object.keys(baseCopy.values),...Object.keys(local.values),...Object.keys(remote.values)])){let parse=x=>x===MISSING?x:JSON.parse(x);let b=parse(pick(baseCopy.values,k)),l=parse(pick(local.values,k)),r=parse(pick(remote.values,k));let depth=k.startsWith('mojesmene-v1')?1:k.startsWith('mojesmene-settings-v2')?2:0;let v=mergeValue(b,l,r,depth,k,conflicts);if(v!==MISSING)values.push([k,JSON.stringify(v)]);}return {copy:{format:'mojesmene-cloud-1',values:Object.fromEntries(values)},conflicts};}
+// Smena je jedna odluka. Podešavanja se porede po polju i mesecu, poslodavci po ID-u.
+function unpack(copy,k) {
+  if (!Object.hasOwn(copy.values,k)) return MISSING;
+  const data=JSON.parse(copy.values[k]);
+  return k===profileKey ? Object.fromEntries(data.map(p=>[p.id,p])) : data;
+}
+function mergeCopies(previous,local,remote,answers={}) {
+  const conflicts=[], values={};
+  function merge(b,l,r,depth,path) {
+    if(eq(l,r)) return l;
+    if(eq(l,b)) return r;
+    if(eq(r,b)) return l;
+    if(depth && obj(l) && obj(r) && (obj(b)||b===MISSING)){
+      const before=b===MISSING?{}:b, out={};
+      for(const key of new Set([...Object.keys(before),...Object.keys(l),...Object.keys(r)])){
+        const v=merge(pick(before,key),pick(l,key),pick(r,key),depth-1,[...path,key]);
+        if(v!==MISSING) out[key]=v;
+      }
+      return out;
+    }
+    const id=JSON.stringify(path);
+    if(!Object.hasOwn(answers,id)) conflicts.push({path,id,l,r});
+    return answers[id]==='remote'?r:l;
+  }
+  for(const k of new Set([previous,local,remote].flatMap(x=>Object.keys(x.values)))){
+    const value=merge(...[previous,local,remote].map(x=>unpack(x,k)),
+      k.startsWith('mojesmene-settings')?2:1,[k]);
+    if(value!==MISSING) values[k]=JSON.stringify(k===profileKey?Object.values(value):value);
+  }
+  return {copy:{format:local.format,values},conflicts};
+}
+const settingNames={rate:'Satnica ili plata',nightRate:'Noćni dodatak',holidayRate:'Praznični dodatak',
+  overtimeRate:'Prekovremeni dodatak',funds:'Fond sati',payMonth:'Mesečni obračun',payMode:'Vrsta obračuna',
+  payBasis:'Osnovica',actualPay:'Isplata',leaveAllowance:'Dani odmora',overtime:'Prekovremeni sati',
+  theme:'Tema',templates:'Šabloni',colors:'Boje',remindMinutes:'Podsetnik',seniority:'Staž',
+  seniorityRate:'Minuli rad',allowances:'Naknade',sickBase:'Osnovica bolovanja',sickFloor:'Minimum bolovanja',
+  sickMode:'Obračun bolovanja',sickDaily:'Dnevna naknada bolovanja',vacMode:'Obračun odmora',
+  vacBase:'Osnovica odmora',vacDaily:'Dnevna naknada odmora'};
+function describe(v){
+  if(v===MISSING) return 'Obrisano';
+  if(v?.kind) return [entryLabel(v),nonwork.includes(v.kind)?'':v.start+'–'+v.end,
+    v.sickHours||v.vacationHours?(v.sickHours||v.vacationHours)+' h':'',
+    v.sickPercent?v.sickPercent+'%':'',v.sickPay==='hours'?'samo sati':'',v.customColor||''].filter(Boolean).join(' · ');
+  if(v?.name) return v.name;
+  const words={light:'Svetla',dark:'Tamna',hour:'Satnica',month:'Mesečno',manual:'Ručno',
+    average:'Prosek',none:'Bez obračuna',daily:'Dnevno',hours:'Sati',base:'Osnovica',divisor:'Delilac',
+    amount:'Iznos',basis:'Osnovica',customName:'Naziv',customColor:'Boja',start:'Početak',end:'Kraj'};
+  if(obj(v)||Array.isArray(v)) return Object.entries(v).map(([k,t])=>(words[k]||k)+' – '+describe(t)).join(', ');
+  return words[v]||String(v??'Automatski')||'Nije uneto';
+}
+function showChoices(items,context){
+  const box=$('syncChoices'), fields=[];
+  box.replaceChildren();
+  for(const {path:[k,field,sub],id,l,r} of items){
+    const label=document.createElement('label'), select=document.createElement('select');
+    const employer=k.split(':')[1]||'main';
+    const names=JSON.parse(context.local.values[profileKey]||context.remote.values[profileKey]||'[]');
+    const name=names.find(p=>p.id===employer)?.name||'Glavni poslodavac';
+    label.textContent=k===profileKey?'Poslodavac':name+' · '+(k.startsWith('mojesmene-v1')?
+      displayDate(field):'Podešavanje · '+(settingNames[field]||field)+(sub?' · '+sub:''));
+    label.append(document.createElement('br'),'Ovaj uređaj – '+describe(l),document.createElement('br'),
+      'Server – '+describe(r));
+    select.add(new Option('Izaberi verziju',''));
+    select.add(new Option('Zadrži sa uređaja','local'));
+    select.add(new Option('Zadrži sa servera','remote'));
+    label.append(select);
+    box.append(label);
+    fields.push([id,select]);
+  }
+  const save=document.createElement('button');
+  save.type='button';
+  save.textContent='Primeni izabrane izmene';
+  save.onclick=()=>{
+    if(fields.some(([,el])=>!el.value)) return say('Izaberi verziju za svaki sukob.',true);
+    sync(true,'resolve',{...context,answers:Object.fromEntries(fields.map(([id,el])=>[id,el.value]))});
+  };
+  box.append(save);
+  conflict('Sukob izmena. U podešavanjima izaberi verziju za svaku stavku.');
+}
+
 function copiesEqual(a,b){return equal(Object.fromEntries(Object.entries(a.values).map(([k,v])=>[k,JSON.parse(v)])),Object.fromEntries(Object.entries(b.values).map(([k,v])=>[k,JSON.parse(v)])))}
 function validate(x){if(!obj(x)||x.format!=='mojesmene-cloud-1'||!obj(x.values)||Object.keys(x.values).length>50||JSON.stringify(x).length>4000000)throw Error('Neispravan format kopije.');for(let [k,v] of Object.entries(x.values)){if(!dataKeyRE.test(k)||typeof v!=='string')throw Error('Neispravna kopija.');let parsed=JSON.parse(v);if(k==='mojesmene-profiles-v1'){if(!Array.isArray(parsed)||parsed.length>20||!parsed.some(p=>p.id==='main')||parsed.some(p=>!p||typeof p.name!=='string'||! /^(main|p-[a-z0-9-]+)$/.test(p.id)))throw Error('Neispravni poslodavci.')}else if(!obj(parsed))throw Error('Neispravni podaci.');}return x;}
 function base(){try{return JSON.parse(rawStorage.getItem(baseKey))}catch{return null}}
@@ -241,7 +323,7 @@ function rejectOlder(row, previous) {
 }
 function mark(row,x){
   rejectOlder(row,base());
-  rawStorage.setItem(baseKey,JSON.stringify({revision:row.revision,copy:canonical(x)}));
+  rawStorage.setItem(baseKey,JSON.stringify({revision:row.revision,copy:canonical(x),time:Date.now()}));
 }
 function download(x){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=(x.format==='mojesmene-1'?'mojesmene-kopija-'+activeProfile+'-':'mojesmene-svi-poslodavci-')+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 // Vraćanje obrnutim redosledom oslobađa prostor pre ponovnog upisa starih vrednosti.
@@ -265,11 +347,88 @@ function replace(x) {
 }
 async function req(path,{method='GET',body,token,prefer}={}){let h={'apikey':cloudKey,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;if(prefer)h.Prefer=prefer;let r=await fetch(cloudURL+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(15000)});let t=await r.text(),d;try{d=t?JSON.parse(t):null}catch{d=null}if(!r.ok){let e=Error(d?.msg||d?.message||d?.error_description||d?.error||'Greška servera '+r.status);e.status=r.status;throw e}return d;}
 function storeSession(s){if(!s?.access_token||!s?.refresh_token||!s?.user?.id)throw Error('Prijava nije završena.');s.expires_at=s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600);rawStorage.setItem(sessionKey,JSON.stringify(s));cloudSession=s;}
-async function token(){let s=readSession();if(!s||s.user.id!==scopeID)throw Error('Prijavi se ponovo.');cloudSession=s;if(s.expires_at>Date.now()/1000+90)return s.access_token;if(!refreshPromise)refreshPromise=(async()=>{let next=await req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}});if(readSession()?.user.id!==scopeID||next.user?.id!==scopeID)throw Error('Nalog je promenjen.');storeSession(next);return next.access_token})().finally(()=>refreshPromise=null);return refreshPromise;}
+async function token(){
+  checkOwner();
+  const current=readSession();
+  if(current.expires_at>Date.now()/1000+90) return current.access_token;
+  if(!refreshPromise) refreshPromise=navigator.locks.request('ms-auth-'+scopeID,async()=>{
+    checkOwner();
+    const s=readSession();
+    if(s.expires_at>Date.now()/1000+90) return s.access_token;
+    const next=await req('/auth/v1/token?grant_type=refresh_token',
+      {method:'POST',body:{refresh_token:s.refresh_token}});
+    checkOwner();
+    if(next?.user?.id!==scopeID||readSession()?.refresh_token!==s.refresh_token)
+      throw Error('Prijava je promenjena. Osveži stranicu.');
+    storeSession(next);
+    return next.access_token;
+  }).finally(()=>refreshPromise=null);
+  return refreshPromise;
+}
 function path(){return '/rest/v1/user_data?user_id=eq.'+encodeURIComponent(scopeID)}
 let pending=false, recovery=null, lastEdit=0, formDirty=false;
-function retrySoon(){clearTimeout(timer);timer=setTimeout(()=>sync(),1800);}
-function canApply(manual){if(manual)return !document.querySelector('dialog[open]');return document.visibilityState!=='hidden'&&!document.querySelector('dialog[open]')&&!bulkMode&&!formDirty&&Date.now()-lastEdit>5000&&document.querySelector('[data-go="calendar"][aria-current="true"]')&&!(document.activeElement?.matches('input,select,textarea'));}
+let failures=0, blocked=false, retryAt=0, lastRequest=0;
+const emptyCopy=()=>({format:'mojesmene-cloud-1',values:{}});
+function changes(){
+  try{
+    const b=base(), before=b?JSON.parse(b.copy):emptyCopy(), now=snapshot();
+    let count=0;
+    for(const k of new Set([...Object.keys(before.values),...Object.keys(now.values)])){
+      if(before.values[k]===now.values[k]) continue;
+      const [a,z]=[before,now].map(c=>{const v=unpack(c,k);return v===MISSING?{}:v});
+      for(const field of new Set([...Object.keys(a),...Object.keys(z)]))
+        if(!eq(pick(a,field),pick(z,field))) count++;
+    }
+    return count;
+  }catch{return null}
+}
+function status(state){
+  if(!scopeID) return;
+  const n=changes(), time=base()?.time;
+  $('syncInfo').hidden=false;
+  $('syncCount').textContent='Neposlate izmene: '+(n??'nepoznato')+' · Poslednje usklađivanje: '+
+    (time?new Date(time).toLocaleString('sr-Latn-RS'):'još nije potvrđeno');
+  $('syncDot').dataset.state=online()?state:'offline';
+}
+function say(message,error=false,state){
+  $('cloudStatus').textContent=message;
+  $('cloudStatus').classList.toggle('error',error);
+  $('cloudBadge').textContent=message;
+  status(error?'error':state||'pending');
+}
+function schedule(delay=1200){
+  clearTimeout(timer);
+  if(!scopeID||blocked||!online()) return;
+  timer=setTimeout(()=>sync(),Math.max(delay,retryAt-Date.now()));
+}
+function conflict(message){
+  blocked=true;
+  clearTimeout(timer);
+  $('cloudAdvanced').open=true;
+  say(message,true);
+}
+function failed(message){
+  const seconds=Math.min(300,3*2**Math.min(7,failures++));
+  retryAt=Date.now()+seconds*1000;
+  say(message+' Ponovni pokušaj za '+seconds+' s. Lokalne izmene ostaju na uređaju.',true);
+  schedule(0);
+}
+function success(row,copy){
+  mark(row,copy);
+  failures=retryAt=0;
+  blocked=false;
+  $('syncChoices').replaceChildren();
+  if(!copiesEqual(snapshot(),copy)){
+    pending=true;
+    say('Nove izmene čekaju slanje.');
+  }else say('Sinhronizovano ✓',false,'ok');
+}
+function canApply(manual){
+  if(document.querySelector('dialog[open]')||saving) return false;
+  return manual||(!document.hidden&&!bulkMode&&!formDirty&&Date.now()-lastEdit>5000&&
+    document.querySelector('[data-go="calendar"][aria-current="true"]')&&
+    !document.activeElement?.matches('input,select,textarea'));
+}
 async function applyRemote(row,copy,expected){
   await exclusive(async current=>{
     if(!copiesEqual(current,expected)){pending=true;return}
@@ -279,53 +438,165 @@ async function applyRemote(row,copy,expected){
     location.reload();
   });
 }
-function conflict(message){$c('cloudAdvanced').open=true;say(message,true);}
-async function sync(manual=false,choice=''){
- if(saving||!scopeID||recovery||rawStorage.getItem(journalKey))return;if(busy){pending=true;return;}if(!online()){say('Bez interneta – smene su sačuvane na uređaju.');return;}
- busy=true;let initial=snapshot();try{let jwt=await token();let rows=await req(path()+'&select=data,revision,updated_at',{token:jwt});if(readSession()?.user.id!==scopeID)return;if(!Array.isArray(rows)||rows.length>1)throw Error('Neočekivan odgovor baze.');let row=rows[0],b=base();if(!copiesEqual(snapshot(),initial)){pending=true;return;}checked(initial);if(row)checked(row.data);
- rejectOlder(row,b);
- if (row && b && !choice) {
-   const previous = checked(JSON.parse(b.copy));
-   if (String(row.revision)===String(b.revision) && !copiesEqual(previous,row.data)) {
-     conflict('Server je promenio podatke bez promene verzije. Proveri kopije pre ručnog izbora.');
-     return;
-   }
-   // Brisanje smena u interfejsu ostavlja prazan objekat. Nestanak celog ključa
-   // može značiti nepotpuno lokalno skladište, a ne namerno brisanje.
-   if (Object.keys(previous.values).some(k=>!(k in initial.values) && k in row.data.values)) {
-     conflict('Nedostaje deo lokalne kopije. Proveri podatke pre ručnog izbora.');
-     return;
-   }
- }let localEmpty=Object.keys(initial.values).length===0;
- if(row&&copiesEqual(initial,row.data)){mark(row,initial);say('Sinhronizovano ✓');return;}
- let target=initial,needsApply=false;
- if(choice==='remote'){if(!row)throw Error('Na serveru nema kopije.');if(!confirm('Zameniti lokalne podatke kopijom sa servera? Preuzmi rezervnu kopiju pre zamene.'))return;await applyRemote(row,row.data,initial);return;}
- if(choice==='local'){if(!confirm('Zameniti celu kopiju na serveru lokalnim podacima? Izmene sa drugog uređaja mogu nestati.'))return;}
- else if(row){
-  if(localEmpty&&!b){target=row.data;needsApply=true;}
-  else if(!b){conflict('Obe kopije imaju podatke, ali nema zajedničke prethodne verzije. Napravi kopiju i izaberi koju želiš da zadržiš.');return;}
-  else{let previous=validate(JSON.parse(b.copy));let m=mergeCopies(previous,initial,row.data);if(m.conflicts.length){conflict('Sukob izmena: '+m.conflicts.slice(0,3).join(', ') + '. Napravi rezervnu kopiju pre ručnog izbora.');return;}target=checked(m.copy);needsApply=!copiesEqual(target,initial);}
- }else if(b){conflict('Prethodna kopija više nije na serveru. Proveri nalog pre ponovnog slanja.');return;}
- else if(localEmpty){say('Nalog je spreman. Unesi smenu ili prenesi stare podatke.');return;}
- if(needsApply&&!canApply(manual)){say('Nove smene sa servera čekaju. Otvori kalendar ili klikni Sinhronizuj sada.');return;}
- if(needsApply&&manual&&(formDirty||!document.querySelector('[data-go="calendar"][aria-current="true"]'))&&!confirm('Uskladiti podatke i osvežiti stranicu? Nesačuvana polja se mogu izgubiti.'))return;
- if(row&&copiesEqual(target,row.data)){await applyRemote(row,target,initial);return;}
- if(rawStorage.getItem(journalKey)||!copiesEqual(snapshot(),initial)){pending=true;return;}
- let result=row?await req(path()+'&revision=eq.'+encodeURIComponent(row.revision),{method:'PATCH',token:jwt,body:{data:target},prefer:'return=representation'}):await req('/rest/v1/user_data',{method:'POST',token:jwt,body:{user_id:scopeID,data:target},prefer:'return=representation'});
- if(!Array.isArray(result)||result.length!==1){say('Drugi uređaj je upravo izmenio kopiju – ponovna provera.');pending=true;return;}
- if(!needsApply){mark(result[0],initial);say(copiesEqual(snapshot(),initial)?'Sinhronizovano ✓':'Nove izmene čekaju slanje.');if(!copiesEqual(snapshot(),initial))pending=true;}
- else if(copiesEqual(snapshot(),initial)&&canApply(manual)){await applyRemote(result[0],target,initial);}
- else{pending=true;say('Izmene su spojene na serveru; lokalni unos ostaje sačuvan do sledeće provere.');}
- }catch(e){say('Sinhronizacija nije završena: '+e.message+' Lokalni podaci nisu obrisani.',true);}
- finally{busy=false;if(pending){pending=false;retrySoon();}}}
-window.cloudSchedule=function(k){if(!scopeID||!dataKeyRE.test(k))return;formDirty=false;retrySoon();say('Lokalno sačuvano – čeka sinhronizaciju.');};
-document.addEventListener('input',e=>{if(e.target.matches('input,select,textarea')){lastEdit=Date.now();formDirty=true;}});
-document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{formDirty=false;lastEdit=Date.now();if(scopeID)retrySoon();}));
+function verifyRow(row){
+  if(!row||!Number.isSafeInteger(Number(row.revision))||Number(row.revision)<0||
+    row.revision==null||row.revision===''||(row.user_id!==undefined&&row.user_id!==scopeID))
+    throw Error('Neispravna verzija ili vlasnik podataka.');
+  checked(row.data);
+}
+// Odsutan ključ ili potpuno ispražnjena evidencija zahteva potvrdu.
+// Pojedinačno brisanje unutar postojeće evidencije ostaje deo trostranog spajanja.
+function incomplete(previous,remote){
+  return Object.keys(previous.values).some(k=>{
+    if(!Object.hasOwn(remote.values,k)) return true;
+    const old=unpack(previous,k), now=unpack(remote,k);
+    return k.startsWith('mojesmene-v1') ? Object.keys(old).length && !Object.keys(now).length :
+      Object.keys(old).some(field=>!(field in now)&&k===profileKey);
+  });
+}
+async function exchange(manual,choice,decision){
+  checkOwner();
+  const initial=checked(snapshot()), b=base(), previous=b?checked(JSON.parse(b.copy)):emptyCopy();
+  const jwt=await token();
+  checkOwner();
+  const rows=await req(path()+'&select=user_id,data,revision,updated_at',{token:jwt});
+  checkOwner();
+  if(!Array.isArray(rows)||rows.length>1) throw Error('Neočekivan odgovor baze.');
+  if(!copiesEqual(snapshot(),initial)||rawStorage.getItem(journalKey)){pending=true;return}
+  const row=rows[0], localEmpty=!Object.keys(initial.values).length;
+  if(row){
+    verifyRow(row);
+    rejectOlder(row,b);
+    if(!Object.keys(row.data.values).length && !localEmpty && choice!=='local')
+      return conflict('Server je vratio praznu kopiju. Lokalna evidencija je sačuvana.');
+    if(b&&!choice&&String(row.revision)===String(b.revision)&&!copiesEqual(previous,row.data))
+      return conflict('Server je promenio podatke bez promene verzije. Proveri kopije pre ručnog izbora.');
+    if(copiesEqual(initial,row.data)) return success(row,initial);
+  }
+  if(choice==='resolve'&&(!row||decision.rev!==row.revision||!copiesEqual(decision.local,initial)||
+    !copiesEqual(decision.remote,row.data)||!copiesEqual(decision.previous,previous))){
+    $('syncChoices').replaceChildren();
+    return conflict('Kopije su promenjene tokom izbora. Klikni „Sinhronizuj sada“ i proveri nove izmene.');
+  }
+  let target=initial;
+  if(choice==='remote'||choice==='local'){
+    if(choice==='remote'&&!row) return conflict('Na serveru nema kopije.');
+    if(choice==='local'&&localEmpty) return conflict('Prazna kopija ne može zameniti podatke na serveru.');
+    if(!confirm('Zameniti celu '+(choice==='remote'?'lokalnu kopiju podacima sa servera':'kopiju na serveru lokalnim podacima')+
+      '? Izmene druge strane mogu nestati. Pre zamene čuvamo kopije na uređaju.')) return;
+    if(choice==='remote') target=row.data;
+  }else if(row){
+    if(b&&Object.keys(previous.values).some(k=>!(k in initial.values)&&k in row.data.values))
+      return conflict('Nedostaje deo lokalne kopije. Proveri podatke pre ručnog izbora.');
+    if(localEmpty&&!b) target=row.data;
+    else {
+      const result=mergeCopies(previous,initial,row.data,decision?.answers);
+      if(result.conflicts.length) return showChoices(result.conflicts,
+        {local:initial,remote:row.data,rev:row.revision,previous});
+      if(!decision&&incomplete(previous,row.data))
+        return conflict('Serverska kopija je nepotpuna ili su obrisane sve smene. Proveri obe kopije pre zamene.');
+      target=checked(result.copy);
+    }
+  }else if(b) return conflict('Prethodna kopija više nije na serveru. Proveri nalog pre ponovnog slanja.');
+  else if(localEmpty) return say('Nalog je spreman. Unesi smenu ili prenesi stare podatke.',false,'ok');
+  const needsApply=!copiesEqual(initial,target);
+  if(needsApply&&!canApply(manual)) return say('Nove izmene čekaju. Zatvori unos i klikni „Sinhronizuj sada“.');
+  if(needsApply&&manual&&formDirty&&!confirm('Osvežiti stranicu? Nesačuvana polja se mogu izgubiti.')) return;
+  if(choice){
+    await archive(initial,'Pre rešavanja sukoba – uređaj');
+    if(row) await archive(row.data,'Pre rešavanja sukoba – server');
+  }
+  checkOwner();
+  if(rawStorage.getItem(journalKey)||!copiesEqual(snapshot(),initial)){pending=true;return}
+  if(row&&copiesEqual(target,row.data)) return applyRemote(row,target,initial);
+  const result=row?await req(path()+'&revision=eq.'+encodeURIComponent(row.revision),
+    {method:'PATCH',token:jwt,body:{data:target},prefer:'return=representation'}):
+    await req('/rest/v1/user_data',{method:'POST',token:jwt,body:{user_id:scopeID,data:target},prefer:'return=representation'});
+  checkOwner();
+  if(!Array.isArray(result)||result.length!==1) return failed('Drugi uređaj je upravo izmenio kopiju.');
+  const confirmed=result[0];
+  verifyRow(confirmed);
+  if(!copiesEqual(confirmed.data,target)||(row&&Number(confirmed.revision)<=Number(row.revision)))
+    return conflict('Server nije potvrdio novu verziju. Proveri podatke pre nastavka.');
+  if(!needsApply) success(confirmed,initial);
+  else if(copiesEqual(snapshot(),initial)&&canApply(manual)) await applyRemote(confirmed,target,initial);
+  else {pending=true;say('Novi unos ostaje na uređaju do sledeće provere.');}
+}
+async function sync(manual=false,choice='',decision){
+  if(!scopeID||recovery||rawStorage.getItem(journalKey)) return;
+  if(!online()) return say('Bez interneta – smene se čuvaju lokalno.');
+  if(!manual&&(blocked||Date.now()<retryAt)) return;
+  if(saving||busy){schedule();return}
+  if(manual){blocked=false;retryAt=0}
+  clearTimeout(timer);
+  busy=true;
+  try {
+    await navigator.locks.request('ms-sync-'+scopeID,{ifAvailable:!manual},async lock=>{
+      if(!lock){schedule(3000);return}
+      lastRequest=Date.now();
+      say('Sinhronizacija je u toku…',false,'running');
+      if(!decision) $('syncChoices').replaceChildren();
+      await exchange(manual,choice,decision);
+    });
+  }catch(e){
+    if(!online()) say('Bez interneta – smene se čuvaju lokalno.');
+    else if([400,401,403].includes(e.status)) conflict('Prijava je istekla ili pristup nije dozvoljen. Prijavi se ponovo.');
+    else if(e.status||e.name==='TimeoutError'||e instanceof TypeError)
+      failed('Server nije dostupan ili je veza prekinuta.');
+    else conflict('Sinhronizacija nije završena. '+(e.name==='SyntaxError'?'Oštećena kopija.':e.message));
+  }finally{
+    busy=false;
+    if(!blocked&&!retryAt&&$('syncDot').dataset.state==='running') say('Provera čeka nastavak.');
+    if(pending){pending=false;schedule()}
+  }
+}
+window.cloudSchedule=k=>{
+  if(!scopeID||!dataKeyRE.test(k))return;
+  formDirty=false;
+  if(blocked){status('error');return}
+  say(online()?'Lokalno sačuvano – čeka sinhronizaciju.':'Bez interneta – smene se čuvaju lokalno.');
+  schedule();
+};
+document.addEventListener('input',e=>{
+  if(e.target.matches('input,select,textarea')&&!$('syncChoices').contains(e.target)){
+    lastEdit=Date.now();formDirty=true;
+  }
+});
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{
+  formDirty=false;lastEdit=Date.now();
+  if(scopeID&&Date.now()-lastRequest>15000) schedule(5100);
+}));
+
 async function login(signup){if(signup&&!$c('betaAccept091').checked){say('Pre registracije pročitaj privatnost i uslove i potvrdi pravila beta testiranja.',true);return;}let email=$c('cloudEmail').value.trim(),password=$c('cloudPassword').value;if(!email||!$c('cloudEmail').checkValidity()||password.length<8){say('Unesi ispravan email i lozinku od najmanje 8 znakova.',true);return}if(busy)return;busy=true;try{let data=await req(signup?'/auth/v1/signup?redirect_to='+encodeURIComponent(cloudRedirect):'/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});$c('cloudPassword').value='';if(data?.access_token){storeSession(data);location.reload();return}if(signup){say('Proveri mejl i potvrdi adresu, pa se prijavi.');return}throw Error('Nema sesije.');}catch(e){say('Prijava/registracija nije uspela: '+e.message,true)}finally{busy=false}}
 $c('cloudLogin').onclick=()=>login(false);$c('cloudSignup').onclick=()=>login(true);$c('cloudSync').onclick=()=>sync(true);$c('cloudPull').onclick=()=>sync(true,'remote');$c('cloudPush').onclick=()=>sync(true,'local');
 $c('cloudImportGuest').onclick=async ()=>{if(busy)return;try{let guest=snapshot('');if(!Object.keys(guest.values).length){say('Nema starih lokalnih podataka na ovom uređaju.');return}if(Object.keys(snapshot().values).length&&!confirm('Zameniti podatke ovog naloga starim lokalnim podacima? Napravi kopiju pre zamene.'))return;if(!confirm('Kopirati smene svih lokalnih poslodavaca u prijavljeni nalog? Stari podaci ostaju u režimu bez naloga.'))return;await restoreCopy(guest,snapshot(),'Pre uvoza')}catch(e){say(e.message,true)}};
-$c('cloudLogout').onclick=async()=>{if(busy)return;if(!confirm('Odjaviti se? Nesinhronizovane smene ostaju na ovom uređaju uz ovaj nalog.'))return;busy=true;try{if(online()){try{await req('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch{}}}finally{rawStorage.removeItem(sessionKey);location.reload()}};
-$c('cloudGuest').classList.toggle('hidden',!!scopeID);$c('cloudAccount').classList.toggle('hidden',!scopeID);if(scopeID){$c('cloudIdentity').textContent=cloudSession.user.email||'Prijavljeni korisnik';say('Lokalni podaci naloga spremni.');setTimeout(()=>sync(),400);setInterval(()=>sync(),15000);window.addEventListener('online',()=>sync());window.addEventListener('focus',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('offline',()=>say('Bez interneta – smene se čuvaju lokalno.'));}else{say('Režim bez naloga – podaci su samo na uređaju.');}
+$('syncNow').onclick=()=>sync(true);
+$('cloudLogout').onclick=async()=>{
+  if(busy||saving)return;
+  const n=changes();
+  if(!confirm(n===0?'Odjaviti se?':'Postoje neposlate izmene ('+(n??'nepoznato')+'). Ostaju na ovom uređaju uz ovaj nalog. Ipak se odjaviti?'))return;
+  busy=true;
+  try{
+    if(online())await req('/auth/v1/logout?scope=local',{method:'POST',token:await token()});
+  }catch{}finally{
+    if(readSession()?.user.id===scopeID)rawStorage.removeItem(sessionKey);
+    location.reload();
+  }
+};
+$('cloudGuest').classList.toggle('hidden',!!scopeID);
+$('cloudAccount').classList.toggle('hidden',!scopeID);
+if(scopeID){
+  $('cloudIdentity').textContent=cloudSession.user.email||'Prijavljeni korisnik';
+  say(online()?'Lokalni podaci naloga spremni.':'Bez interneta – smene se čuvaju lokalno.');
+  schedule(400);
+  const resume=()=>{if(!document.hidden&&Date.now()-lastRequest>15000)schedule(350)};
+  setInterval(resume,45000);
+  window.addEventListener('focus',resume);
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('online',()=>{retryAt=0;sync()});
+  window.addEventListener('offline',()=>{clearTimeout(timer);say('Bez interneta – smene se čuvaju lokalno.')});
+}else say('Režim bez naloga – podaci su samo na uređaju.');
+
 const passwordStatus=(t)=>{$c('passwordStatus').textContent=t;};
 function openPassword(){ $c('newPassword').value='';$c('newPasswordAgain').value='';passwordStatus('');$c('passwordDialog').showModal(); }
 $c('cloudForgot').onclick=async()=>{let email=$c('cloudEmail').value.trim();if(!email||!$c('cloudEmail').checkValidity()){say('Unesi email adresu.',true);return;}if(busy)return;busy=true;try{await req('/auth/v1/recover?redirect_to='+encodeURIComponent(cloudRedirect),{method:'POST',body:{email}});say('Ako je reset dostupan za taj nalog, proveri mejl.');}catch(e){say('Slanje linka nije uspelo: '+e.message,true);}finally{busy=false;}};
@@ -349,8 +620,8 @@ for(let id of ['authLegal','helpLegal','welcomeLegal091'])$c(id).onclick=()=>$c(
 $c('privacyJump091').onclick=()=>$c('privacy091').scrollIntoView({block:'start'});
 $c('termsJump091').onclick=()=>$c('terms091').scrollIntoView({block:'start'});
 $c('guideClose').onclick=()=>$c('guide09').close();$c('legalClose').onclick=()=>$c('legal09').close();
-$c('feedbackSend').onclick=()=>{let text=$c('feedbackText').value.trim();if(!text){$c('feedbackStatus').textContent='Prvo opiši problem ili predlog.';return;}location.href='mailto:mojesmene.app@gmail.com?subject='+encodeURIComponent('MojeSmene 0.9.4 Beta – povratne informacije')+'&body='+encodeURIComponent(feedback());$c('feedbackStatus').textContent='Ako se otvorio program za mejl, pregledaj poruku i klikni Pošalji.';};
-function feedback(){return 'MojeSmene 0.9.4 Beta – prijava greške / predlog\n'+$c('feedbackText').value.trim();}
+$c('feedbackSend').onclick=()=>{let text=$c('feedbackText').value.trim();if(!text){$c('feedbackStatus').textContent='Prvo opiši problem ili predlog.';return;}location.href='mailto:mojesmene.app@gmail.com?subject='+encodeURIComponent('MojeSmene 0.9.5 Beta – povratne informacije')+'&body='+encodeURIComponent(feedback());$c('feedbackStatus').textContent='Ako se otvorio program za mejl, pregledaj poruku i klikni Pošalji.';};
+function feedback(){return 'MojeSmene 0.9.5 Beta – prijava greške / predlog\n'+$c('feedbackText').value.trim();}
 $c('feedbackCopy').onclick=async()=>{try{await navigator.clipboard.writeText(feedback());$c('feedbackStatus').textContent='Prijava je kopirana.';}catch(e){$c('feedbackStatus').textContent='Kopiranje nije dostupno. Koristi Preuzmi prijavu.';}};
 $c('feedbackDownload').onclick=()=>downloadBlob(new Blob([feedback()],{type:'text/plain;charset=utf-8'}),'mojesmene-prijava.txt');
 // Lokalna istorija je odvojena od naloga za prijavu i od Supabase kopije.
@@ -688,8 +959,16 @@ $('backup').onclick = () => {
       settings:JSON.parse(values[extraStore] || JSON.stringify(defaultSettings))});
   } catch (e) { warn(e); }
 };
+window.addEventListener('pageshow',()=>{
+  if((readSession()?.user.id||null)!==scopeID){document.body.hidden=true;location.reload()}
+});
 window.addEventListener('storage',e=>{
-  if(e.key===sessionKey && readSession()?.user.id!==(scopeID||undefined)) location.reload();
+  if((e.key===null||e.key===sessionKey) && readSession()?.user.id!==(scopeID||undefined)) {
+    document.body.hidden=true;
+    location.reload();
+    return;
+  }
+  if(scopeID&&e.key===baseKey&&!busy&&!blocked&&changes()===0)say('Sinhronizovano ✓',false,'ok');
   if ([store,extraStore,profileKey].some(k=>e.key===scopePrefix+k)) {
     $('saveWarning').textContent='Druga kartica je izmenila podatke. Osveži prikaz pre daljeg rada.';
   }
