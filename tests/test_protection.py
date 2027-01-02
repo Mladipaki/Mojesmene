@@ -28,6 +28,7 @@ class Protection(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(tmp.cleanup)
         root = Path(tmp.name)
+        cls.root = root
         for name in ['index.html', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png']:
             shutil.copy(ROOT / name, root)
         (root / 'old.html').write_bytes(subprocess.check_output(

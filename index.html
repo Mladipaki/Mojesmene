@@ -233,7 +233,16 @@ function mergeCopies(baseCopy,local,remote){let conflicts=[],values=[];for(let k
 function copiesEqual(a,b){return equal(Object.fromEntries(Object.entries(a.values).map(([k,v])=>[k,JSON.parse(v)])),Object.fromEntries(Object.entries(b.values).map(([k,v])=>[k,JSON.parse(v)])))}
 function validate(x){if(!obj(x)||x.format!=='mojesmene-cloud-1'||!obj(x.values)||Object.keys(x.values).length>50||JSON.stringify(x).length>4000000)throw Error('Neispravan format kopije.');for(let [k,v] of Object.entries(x.values)){if(!dataKeyRE.test(k)||typeof v!=='string')throw Error('Neispravna kopija.');let parsed=JSON.parse(v);if(k==='mojesmene-profiles-v1'){if(!Array.isArray(parsed)||parsed.length>20||!parsed.some(p=>p.id==='main')||parsed.some(p=>!p||typeof p.name!=='string'||! /^(main|p-[a-z0-9-]+)$/.test(p.id)))throw Error('Neispravni poslodavci.')}else if(!obj(parsed))throw Error('Neispravni podaci.');}return x;}
 function base(){try{return JSON.parse(rawStorage.getItem(baseKey))}catch{return null}}
-function mark(row,x){rawStorage.setItem(baseKey,JSON.stringify({revision:row.revision,copy:canonical(x)}))}
+function rejectOlder(row, previous) {
+  if (!row || !previous) return;
+  const rev = Number(row.revision), known = Number(previous.revision);
+  if (Number.isFinite(rev) && Number.isFinite(known) && rev < known)
+    throw Error('Server je vratio stariju verziju. Sačekaj novu proveru.');
+}
+function mark(row,x){
+  rejectOlder(row,base());
+  rawStorage.setItem(baseKey,JSON.stringify({revision:row.revision,copy:canonical(x)}));
+}
 function download(x){let u=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=(x.format==='mojesmene-1'?'mojesmene-kopija-'+activeProfile+'-':'mojesmene-svi-poslodavci-')+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 // Vraćanje obrnutim redosledom oslobađa prostor pre ponovnog upisa starih vrednosti.
 function replace(x) {
@@ -272,8 +281,22 @@ async function applyRemote(row,copy,expected){
 }
 function conflict(message){$c('cloudAdvanced').open=true;say(message,true);}
 async function sync(manual=false,choice=''){
- if(saving||!scopeID||recovery)return;if(busy){pending=true;return;}if(!online()){say('Bez interneta – smene su sačuvane na uređaju.');return;}
- busy=true;let initial=snapshot();try{let jwt=await token();let rows=await req(path()+'&select=data,revision,updated_at',{token:jwt});if(readSession()?.user.id!==scopeID)return;if(!Array.isArray(rows)||rows.length>1)throw Error('Neočekivan odgovor baze.');let row=rows[0],b=base();if(!copiesEqual(snapshot(),initial)){pending=true;return;}checked(initial);if(row)checked(row.data);let localEmpty=Object.keys(initial.values).length===0;
+ if(saving||!scopeID||recovery||rawStorage.getItem(journalKey))return;if(busy){pending=true;return;}if(!online()){say('Bez interneta – smene su sačuvane na uređaju.');return;}
+ busy=true;let initial=snapshot();try{let jwt=await token();let rows=await req(path()+'&select=data,revision,updated_at',{token:jwt});if(readSession()?.user.id!==scopeID)return;if(!Array.isArray(rows)||rows.length>1)throw Error('Neočekivan odgovor baze.');let row=rows[0],b=base();if(!copiesEqual(snapshot(),initial)){pending=true;return;}checked(initial);if(row)checked(row.data);
+ rejectOlder(row,b);
+ if (row && b && !choice) {
+   const previous = checked(JSON.parse(b.copy));
+   if (String(row.revision)===String(b.revision) && !copiesEqual(previous,row.data)) {
+     conflict('Server je promenio podatke bez promene verzije. Proveri kopije pre ručnog izbora.');
+     return;
+   }
+   // Brisanje smena u interfejsu ostavlja prazan objekat. Nestanak celog ključa
+   // može značiti nepotpuno lokalno skladište, a ne namerno brisanje.
+   if (Object.keys(previous.values).some(k=>!(k in initial.values) && k in row.data.values)) {
+     conflict('Nedostaje deo lokalne kopije. Proveri podatke pre ručnog izbora.');
+     return;
+   }
+ }let localEmpty=Object.keys(initial.values).length===0;
  if(row&&copiesEqual(initial,row.data)){mark(row,initial);say('Sinhronizovano ✓');return;}
  let target=initial,needsApply=false;
  if(choice==='remote'){if(!row)throw Error('Na serveru nema kopije.');if(!confirm('Zameniti lokalne podatke kopijom sa servera? Preuzmi rezervnu kopiju pre zamene.'))return;await applyRemote(row,row.data,initial);return;}
@@ -287,7 +310,7 @@ async function sync(manual=false,choice=''){
  if(needsApply&&!canApply(manual)){say('Nove smene sa servera čekaju. Otvori kalendar ili klikni Sinhronizuj sada.');return;}
  if(needsApply&&manual&&(formDirty||!document.querySelector('[data-go="calendar"][aria-current="true"]'))&&!confirm('Uskladiti podatke i osvežiti stranicu? Nesačuvana polja se mogu izgubiti.'))return;
  if(row&&copiesEqual(target,row.data)){await applyRemote(row,target,initial);return;}
- if(!copiesEqual(snapshot(),initial)){pending=true;return;}
+ if(rawStorage.getItem(journalKey)||!copiesEqual(snapshot(),initial)){pending=true;return;}
  let result=row?await req(path()+'&revision=eq.'+encodeURIComponent(row.revision),{method:'PATCH',token:jwt,body:{data:target},prefer:'return=representation'}):await req('/rest/v1/user_data',{method:'POST',token:jwt,body:{user_id:scopeID,data:target},prefer:'return=representation'});
  if(!Array.isArray(result)||result.length!==1){say('Drugi uređaj je upravo izmenio kopiju – ponovna provera.');pending=true;return;}
  if(!needsApply){mark(result[0],initial);say(copiesEqual(snapshot(),initial)?'Sinhronizovano ✓':'Nove izmene čekaju slanje.');if(!copiesEqual(snapshot(),initial))pending=true;}
@@ -408,10 +431,11 @@ async function historyStore(action, id = owner) {
 }
 async function archive(copy, reason) {
   const now = new Date(), day = key(now);
+  const version = crypto.randomUUID();
   await historyStore(list => {
     const daily = !list.some(v => v.daily && v.day === day);
     if (!daily && !reason) return false;
-    const item = {day, time:now.getTime(), copy};
+    const item = {day, time:now.getTime(), copy, version};
     if (daily) list.unshift({...item, daily:true, title:'Dnevna kopija'});
     if (reason) list.unshift({...item, daily:false, title:reason});
     for (const type of [true,false]) {
@@ -420,8 +444,33 @@ async function archive(copy, reason) {
     }
     return true;
   });
+  return version;
 }
 class ChangedDuringSave extends Error {}
+const journalKey = scopePrefix+'ms-pending-094';
+// Ako se proces ugasi usred višestrukog upisa, pre sledeće sinhronizacije
+// vrati tačno onu kopiju koja je napravljena na početku operacije.
+async function recoverInterrupted() {
+  if (!rawStorage.getItem(journalKey)) return;
+  document.body.inert = true;
+  try {
+    await navigator.locks.request(lockName, async () => {
+      checkOwner();
+      const version = rawStorage.getItem(journalKey);
+      if (!version) return;
+      const item = (await historyStore()).find(v=>v.version===version);
+      if (!item) throw Error('Kopija za oporavak nije dostupna.');
+      checkOwner();
+      replace(checked(item.copy));
+      rawStorage.removeItem(journalKey);
+    });
+    location.reload();
+  } catch (error) {
+    document.body.inert = false;
+    warn(error);
+  }
+}
+recoverInterrupted();
 function checkOwner() {
   if ((readSession()?.user.id || 'guest') !== owner) throw Error('Nalog je promenjen. Osveži stranicu.');
 }
@@ -440,6 +489,7 @@ async function exclusive(work) {
   try {
     return await navigator.locks.request(lockName, async () => {
       checkOwner();
+      if (rawStorage.getItem(journalKey)) throw Error('Prekinut upis. Osveži stranicu radi oporavka.');
       return work(checked(snapshot()));
     });
   } finally {
@@ -449,10 +499,18 @@ async function exclusive(work) {
 }
 async function commitCopy(before, after, reason) {
   checked(after);
-  await archive(before,reason);
+  const version = await archive(before,reason);
   checkOwner();
   if (!copiesEqual(before,snapshot())) throw new ChangedDuringSave('Podaci su promenjeni. Ponovi pokušaj.');
-  replace(after);
+  const keys = new Set([...Object.keys(before.values),...Object.keys(after.values)]);
+  const multi = [...keys].filter(k=>before.values[k]!==after.values[k]).length > 1;
+  if (multi) rawStorage.setItem(journalKey,version);
+  try { replace(after); }
+  catch (error) {
+    if (multi && copiesEqual(before,snapshot())) rawStorage.removeItem(journalKey);
+    throw error;
+  }
+  if (multi) rawStorage.removeItem(journalKey);
   $('saveWarning').textContent = '';
 }
 
