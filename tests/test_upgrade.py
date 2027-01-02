@@ -120,10 +120,10 @@ class Upgrade(unittest.TestCase):
         self.add()
         for f in ('index.html','sw.js'):
             shutil.copy(base.ROOT/f,self.root/f)
-        update('094')
+        update('095')
         self.c.set_offline(True)
         p.reload()
-        self.assertIn('0.9.4 Beta',p.content())
+        self.assertIn('0.9.5 Beta',p.content())
         self.assertEqual(p.evaluate('entries'),{base.DATE:base.SHIFT})
 
     def test_history_all(self):
@@ -280,10 +280,10 @@ class Upgrade(unittest.TestCase):
                     for f in ('index.html','sw.js'):
                         shutil.copy(base.ROOT/f,self.root/f)
                     app.evaluate('async()=>{await (await navigator.serviceWorker.ready).update()}')
-                    app.wait_for_function("async()=>(await caches.keys()).includes('mojesmene-v094')")
+                    app.wait_for_function("async()=>(await caches.keys()).includes('mojesmene-v095')")
                     c.set_offline(True)
                     app.reload()
-                    self.assertIn('0.9.4 Beta',app.content())
+                    self.assertIn('0.9.5 Beta',app.content())
                     self.assertEqual(app.evaluate('entries'),{base.DATE:base.SHIFT})
                 finally:
                     session.send('PWA.uninstall',dict(manifestId=self.url))
